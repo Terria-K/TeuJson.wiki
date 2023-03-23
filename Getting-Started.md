@@ -58,5 +58,10 @@ string text = johnJson.ToString();
 }
 ```
 
-**Why it's missing a `Location` we defined it in a class?**
-Because we marked it with `[TeuIgnore]`, that means it is completely ignored.
+**Why it's missing a `Location`, we defined that in the class?**
+
+Because we marked it with `[TeuIgnore]`, that means, it is completely ignored when it is being serialized or deserialized.
+
+**Why the `name` is not capitalized or in PascalCase like in the class?**
+
+Because we marked it with `[Name("name")]`, that means if we deserialized or serialized that variable, it is recognized with that name.
