@@ -22,17 +22,39 @@ public partial class Person : IDeserialize, ISerialize
     [TeuObject]
     public string City;
 }
+```
 
-// Then use it like this:
+## Serializing your class into Json object
+```c#
 var person = new Person { 
   Name = "John Anthony",
   Age = 32,
   Location = "North Pole",
   City = "Santa's City"
 };
-var serialized = JsonConvert.Serialize(person);
+JsonValue serialized = JsonConvert.Serialize(person);
 JsonTextWriter.WriteToFile("person.json", person);
+```
 
-var johnJson = JsonTextReader.FromFile("person.json");
-var john = JsonConvert.Deserialize<Person>(johnJson);
+## Deserializing a Json object into your class
+```c#
+JsonValue johnJson = JsonTextReader.FromFile("person.json");
+Person john = JsonConvert.Deserialize<Person>(johnJson);
+```
+
+## Turning Json object into a string
+It was fairly simple, just use `ToString()`
+```c#
+JsonValue johnJson = JsonTextReader.FromFile("person.json");
+string text = johnJson.ToString();
+```
+
+**The output text will be: **
+The output of the file will be:
+```json
+{
+  "name": "John Anthony",
+  "Age": 32,
+  "City": "Santa's City"
+}
 ```
