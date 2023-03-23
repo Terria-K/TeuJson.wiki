@@ -49,8 +49,7 @@ JsonValue johnJson = JsonTextReader.FromFile("person.json");
 string text = johnJson.ToString();
 ```
 
-**The output text will be: **
-The output of the file will be:
+**The output text will be:**
 ```json
 {
   "name": "John Anthony",
@@ -58,3 +57,6 @@ The output of the file will be:
   "City": "Santa's City"
 }
 ```
+
+**Why it's missing a `Location` we defined it in a class?**
+Because we marked it with `[TeuIgnore]`, that means it is completely ignored.
