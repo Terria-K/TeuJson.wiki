@@ -3,8 +3,8 @@
 Install these two required packages and restore your project.
 
 ```console
-dotnet add package TeuJson --version 2.1.0
-dotnet add package TeuJson.Generator --version 2.1.0
+dotnet add package TeuJson --version 3.0.0
+dotnet add package TeuJson.Generator --version 3.0.0
 ```
 
 ## Creating your first class with Json
